@@ -37,7 +37,7 @@ function buildRepro(cls: FailureClass, parsed: ParsedLog, input: LogInput): Repr
 
   if (cls === 'unit-test') {
     if (eco === 'python') {
-      const cmd = test ? `pytest -k "${test}"` : 'pytest';
+      const cmd = file && test ? `pytest ${file}::${test}` : test ? `pytest -k "${test}"` : 'pytest';
       return { command: cmd, rationale: 'Unit test failed; re-run the failing test' };
     }
     if (eco === 'go') return { command: 'go test ./...', rationale: 'Unit test failed; re-run all Go tests' };
@@ -62,14 +62,19 @@ function buildRepro(cls: FailureClass, parsed: ParsedLog, input: LogInput): Repr
   return { command: 'npm test', rationale: 'Unknown failure; re-run the test suite' };
 }
 
-function buildSummary(cls: FailureClass, parsed: ParsedLog, confidence: number): string {
+function buildSummary(cls: FailureClass, parsed: ParsedLog, confidence: number, eco: string): string {
   const err = firstError(parsed);
   const short = err ? err.slice(0, 160) : undefined;
   switch (cls) {
     case 'compile':
       return `Compile failed${parsed.file ? ` in ${parsed.file}` : ''}${short ? `: ${short}` : ''}`;
-    case 'unit-test':
+    case 'unit-test': {
+      if (eco === 'python' && parsed.testName) {
+        const loc = parsed.file ? `${parsed.file}::${parsed.testName}` : parsed.testName;
+        return `Test failed: ${loc}`;
+      }
       return `Test failed${parsed.testName ? `: ${parsed.testName}` : ''}${short ? ` — ${short}` : ''}`;
+    }
     case 'dependency':
       return `Dependency resolution failed${short ? `: ${short}` : ''}`;
     case 'infra':
@@ -87,10 +92,11 @@ function buildSummary(cls: FailureClass, parsed: ParsedLog, confidence: number):
 export function explain(input: LogInput): Verdict {
   const parsed = parseLog(input);
   const { class: cls, confidence } = classify(input);
+  const eco = detectEcosystem(input, parsed);
   return {
     class: cls,
     confidence,
-    summary: buildSummary(cls, parsed, confidence),
+    summary: buildSummary(cls, parsed, confidence, eco),
     failingFile: parsed.file,
     failingTest: parsed.testName,
     failingStep: parsed.step,

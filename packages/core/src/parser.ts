@@ -42,7 +42,17 @@ function extractStep(lines: string[]): string | undefined {
   return undefined;
 }
 
+function extractPythonTest(lines: string[]): { file?: string; testName?: string } {
+  for (const line of lines) {
+    const m = line.match(/([\w./-]+\.py)::([\w:]+)/);
+    if (m) return { file: m[1], testName: m[2] };
+  }
+  return {};
+}
+
 function extractTestName(lines: string[]): string | undefined {
+  const py = extractPythonTest(lines);
+  if (py.testName) return py.testName;
   for (const line of lines) {
     const m = line.match(/[✕×✗]\s*(.+?)(?:\s*\(\d+ms\))?\s*$/);
     if (m) return m[1].trim();
@@ -55,11 +65,12 @@ function extractTestName(lines: string[]): string | undefined {
 export function parseLog(input: LogInput): ParsedLog {
   const lines = input.content.split(/\r?\n/).filter((l) => l.trim().length > 0);
   const errorLines = lines.filter((l) => ERROR_LINE_RE.test(l)).slice(0, 20);
+  const py = extractPythonTest(lines);
   return {
     lines,
     step: extractStep(lines),
-    file: extractFile(lines),
-    testName: extractTestName(lines),
+    file: py.file ?? extractFile(lines),
+    testName: py.testName ?? extractTestName(lines),
     errorLines,
   };
 }

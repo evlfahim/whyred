@@ -35,3 +35,11 @@ describe('parseLog', () => {
     expect(p.errorLines.some((l) => /timeout/i.test(l))).toBe(true);
   });
 });
+
+describe('python test extraction', () => {
+  it('extracts file and test name from pytest logs', () => {
+    const p = parseLog({ content: fixture('python-test.log') });
+    expect(p.file).toBe('tests/test_math.py');
+    expect(p.testName).toBe('test_add');
+  });
+});

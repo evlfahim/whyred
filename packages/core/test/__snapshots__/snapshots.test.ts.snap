@@ -336,7 +336,7 @@ exports[`fixture corpus snapshots > python-test.log: parse/classify/explain snap
     "2 failed, 1 passed in 0.42s",
   ],
   "step": undefined,
-  "testName": undefined,
+  "testName": "test_add",
 }
 `;
 
@@ -353,12 +353,12 @@ exports[`fixture corpus snapshots > python-test.log: parse/classify/explain snap
   "confidence": 0.95,
   "failingFile": "tests/test_math.py",
   "failingStep": undefined,
-  "failingTest": undefined,
+  "failingTest": "test_add",
   "repro": {
-    "command": "pytest",
+    "command": "pytest tests/test_math.py::test_add",
     "rationale": "Unit test failed; re-run the failing test",
   },
-  "summary": "Test failed — tests/test_math.py::test_add FAILED",
+  "summary": "Test failed: tests/test_math.py::test_add",
 }
 `;
 
