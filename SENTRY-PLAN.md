@@ -27,7 +27,7 @@ TypeScript/Node workspace: packages/core (pure parser/classifier/verdict), packa
 Keep all logic in packages/core as a dependency-free library; CLI and web are thin adapters. Later, a VS Code extension imports @whyred/core and shows the verdict in the Problems panel/status bar, with the same fixtures as tests.
 
 ## Steps
-- [ ] 1. Init npm workspace with packages/core, packages/cli, packages/web; add vitest and tsconfig; run npm test to confirm green
+- [x] 1. Init npm workspace with packages/core, packages/cli, packages/web; add vitest and tsconfig; run npm test to confirm green
 - [ ] 2. Define core types (LogInput, FailureClass, Verdict, ReproCommand) and a failing test for classification
 - [ ] 3. Implement log parser that extracts failing step, file, test name, and error lines from fixture logs
 - [ ] 4. Implement classifier rules for compile/test/dependency/infra/timeout/unknown with confidence scores

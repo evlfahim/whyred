@@ -1,0 +1,14 @@
+{
+  "name": "@whyred/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "whyred": "./bin/whyred.js"
+  },
+  "dependencies": {
+    "@whyred/core": "*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}
