@@ -30,7 +30,7 @@ Keep all logic in packages/core as a dependency-free library; CLI and web are th
 - [x] 1. Init npm workspace with packages/core, packages/cli, packages/web; add vitest and tsconfig; run npm test to confirm green
 - [x] 2. Define core types (LogInput, FailureClass, Verdict, ReproCommand) and a failing test for classification
 - [x] 3. Implement log parser that extracts failing step, file, test name, and error lines from fixture logs
-- [ ] 4. Implement classifier rules for compile/test/dependency/infra/timeout/unknown with confidence scores
+- [x] 4. Implement classifier rules for compile/test/dependency/infra/timeout/unknown with confidence scores
 - [ ] 5. Implement verdict generator: one-line why-red plus next repro command per failure class
 - [ ] 6. Add fixture corpus under packages/core/fixtures and snapshot tests for each failure class
 - [ ] 7. Build CLI: whyred explain <logfile|-> --json and --format text; verify it prints verdict + repro on fixtures
