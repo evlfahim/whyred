@@ -8,7 +8,7 @@ function firstError(parsed: ParsedLog): string | undefined {
 
 function detectEcosystem(input: LogInput, parsed: ParsedLog): 'python' | 'go' | 'rust' | 'node' | 'unknown' {
   const hay = `${input.content}\n${parsed.file ?? ''}`;
-  if (/pytest|\.py\b|python/i.test(hay)) return 'python';
+  if (/pytest|\.py\b|python|pip|requirements/i.test(hay)) return 'python';
   if (/\bgo test\b|\.go\b|\bgo\b/i.test(hay) && /\.go|go test|go build/i.test(hay)) return 'go';
   if (/cargo|\.rs\b|rustc/i.test(hay)) return 'rust';
   if (/npm|yarn|pnpm|node|tsc|jest|vitest|webpack|vite|eslint|typescript/i.test(hay)) return 'node';

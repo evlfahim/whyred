@@ -39,7 +39,7 @@ Keep all logic in packages/core as a dependency-free library; CLI and web are th
 - [x] 10. Add end-to-end check: run CLI on fixture, assert JSON schema and repro command
 - [x] 11. Package core/cli with npm workspaces and bin entries; verify npx-style local run
 - [x] 12. Write README with install/run/test commands, architecture, and how to turn it into a VS Code plugin
-- [ ] 13. Fix detectEcosystem to recognize pip/python logs (e.g. 'pip', 'requirements', '.py', 'pytest') so python-dependency.log yields a pip/venv repro instead of npm ci
+- [x] 13. Fix detectEcosystem to recognize pip/python logs (e.g. 'pip', 'requirements', '.py', 'pytest') so python-dependency.log yields a pip/venv repro instead of npm ci
 - [ ] 14. Improve parser/classifier for python test logs to extract the failing test name and emit a targeted repro (pytest -k or pytest path::test) and a cleaner summary
 - [ ] 15. Make step extraction pick the failing ##[group]/step rather than the first group in github-actions.log
 - [ ] 16. Fix summary markdown escaping so punctuation in commands/paths is not over-escaped

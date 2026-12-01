@@ -300,8 +300,8 @@ exports[`fixture corpus snapshots > python-dependency.log: parse/classify/explai
   "failingStep": undefined,
   "failingTest": undefined,
   "repro": {
-    "command": "npm ci",
-    "rationale": "Dependency resolution failed; reinstall from lockfile",
+    "command": "pip install -r requirements.txt",
+    "rationale": "Dependency resolution failed; reinstall dependencies",
   },
   "summary": "Dependency resolution failed: ERROR: Could not find a version that satisfies the requirement requests==2.31.0 (from versions: none)",
 }
