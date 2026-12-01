@@ -33,6 +33,27 @@ function extractFile(lines: string[]): string | undefined {
 }
 
 function extractStep(lines: string[]): string | undefined {
+  let currentGroup: string | undefined;
+  let failingGroup: string | undefined;
+  let firstGroup: string | undefined;
+  for (const line of lines) {
+    const group = line.match(/^##\[group\]\s*(.+)$/i);
+    if (group) {
+      currentGroup = group[1].trim();
+      if (!firstGroup) firstGroup = currentGroup;
+      continue;
+    }
+    const run = line.match(/^Run\s+(.+)$/i);
+    if (run && !currentGroup) {
+      currentGroup = run[1].trim();
+      if (!firstGroup) firstGroup = currentGroup;
+      continue;
+    }
+    const err = line.match(/^##\[error\]/i);
+    if (err && currentGroup) failingGroup = currentGroup;
+  }
+  if (failingGroup) return failingGroup;
+  if (firstGroup) return firstGroup;
   for (const line of lines) {
     const run = line.match(/^(?:##\[group\]|Run)\s*(.+)$/i);
     if (run) return run[1].trim();

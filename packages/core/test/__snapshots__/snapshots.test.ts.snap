@@ -109,7 +109,7 @@ exports[`fixture corpus snapshots > github-actions.log: parse/classify/explain s
     "##[error]Process completed with exit code 1.",
     "##[endgroup]",
   ],
-  "step": "Run npm ci",
+  "step": "Run npm test",
   "testName": "should render the verdict",
 }
 `;
@@ -126,13 +126,13 @@ exports[`fixture corpus snapshots > github-actions.log: parse/classify/explain s
   "class": "infra",
   "confidence": 0.8,
   "failingFile": undefined,
-  "failingStep": "Run npm ci",
+  "failingStep": "Run npm test",
   "failingTest": "should render the verdict",
   "repro": {
     "command": "npm test",
     "rationale": "Infrastructure error; re-run the build/test step",
   },
-  "summary": "Infrastructure error in "Run npm ci": npm ERR! code E404",
+  "summary": "Infrastructure error in "Run npm test": npm ERR! code E404",
 }
 `;
 
