@@ -1,16 +1,32 @@
 {
   "name": "@whyred/cli",
   "version": "0.1.0",
+  "description": "Local-first CI failure explainer CLI",
   "type": "module",
   "bin": {
     "whyred": "./bin/whyred.js"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
   "dependencies": {
-    "@whyred/core": "*",
+    "@whyred/core": "^0.1.0",
     "commander": "^15.1.0",
     "tsx": "^4.23.15"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json"
-  }
+  "license": "MIT"
 }
