@@ -25,3 +25,13 @@ describe('buildSummaryArtifact', () => {
     expect(artifact.json.verdict.summary).toBeTruthy();
   });
 });
+
+describe('markdown escaping', () => {
+  it('does not over-escape punctuation in summary/step/test', async () => {
+    const content = await readFile(path.join(fixtures, 'github-actions.log'), 'utf8');
+    const artifact = buildSummaryArtifact({ content, source: 'github-actions.log', format: 'github-actions' });
+    expect(artifact.markdown).not.toMatch(/\\!/);
+    expect(artifact.markdown).not.toMatch(/\\-/);
+    expect(artifact.markdown).not.toMatch(/\\\./);
+  });
+});

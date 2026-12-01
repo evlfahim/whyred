@@ -13,7 +13,9 @@ export interface SummaryArtifact {
 }
 
 function escapeMd(s: string): string {
-  return s.replace(/[\\`*_{}[\]()#+\-.!]/g, (c) => `\\${c}`);
+  // Only escape characters that are meaningful in plain markdown text.
+  // Punctuation like - . ! ( ) # + is left as-is to avoid noisy output.
+  return s.replace(/([\\`*_[\]])/g, (c) => `\\${c}`);
 }
 
 /**
@@ -30,7 +32,7 @@ export function buildSummaryArtifact(input: LogInput): SummaryArtifact {
   lines.push('');
   lines.push(`- **Class:** \`${v.class}\` (confidence ${(v.confidence * 100).toFixed(0)}%)`);
   if (v.failingStep) lines.push(`- **Step:** ${escapeMd(v.failingStep)}`);
-  if (v.failingFile) lines.push(`- **File:** \`${escapeMd(v.failingFile)}\``);
+  if (v.failingFile) lines.push(`- **File:** \`${v.failingFile}\``);
   if (v.failingTest) lines.push(`- **Test:** ${escapeMd(v.failingTest)}`);
   if (v.repro) {
     lines.push('');

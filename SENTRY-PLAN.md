@@ -42,4 +42,4 @@ Keep all logic in packages/core as a dependency-free library; CLI and web are th
 - [x] 13. Fix detectEcosystem to recognize pip/python logs (e.g. 'pip', 'requirements', '.py', 'pytest') so python-dependency.log yields a pip/venv repro instead of npm ci
 - [x] 14. Improve parser/classifier for python test logs to extract the failing test name and emit a targeted repro (pytest -k or pytest path::test) and a cleaner summary
 - [x] 15. Make step extraction pick the failing ##[group]/step rather than the first group in github-actions.log
-- [ ] 16. Fix summary markdown escaping so punctuation in commands/paths is not over-escaped
+- [x] 16. Fix summary markdown escaping so punctuation in commands/paths is not over-escaped
