@@ -1,8 +1,31 @@
 # WhyRed
 
-Local-first CI failure explainer. Paste a raw CI log and get a one-line **why-red** verdict, the failing step/file/test, and the exact next repro command — so a red build ends in the next action instead of a wall of logs.
+**Local-first CI failure explainer — paste a raw CI log and get a one-line why-red verdict, the failing step/file/test, and the exact next repro command.** A red build ends in the next action, not a wall of logs.
 
 No account, no paid service, works offline.
+
+> Screenshots: none yet — `docs/screenshots/` is empty. Add a CLI or web-UI capture there and reference it here.
+
+## Why it's better than the alternatives
+
+| Tool | Shows pass/fail | Diagnoses cause | Recommends repro | Local-first |
+| --- | --- | --- | --- | --- |
+| CI dashboards | ✅ | ❌ | ❌ | ✅ |
+| travis-logs | ✅ | ❌ | ❌ | ✅ |
+| ci-reporter | ✅ | partial (PR comments) | ❌ | ✅ |
+| Generic log viewers | ❌ | ❌ | ❌ | ✅ |
+| **WhyRed** | ✅ | ✅ (classified + confidence) | ✅ (exact command) | ✅ |
+
+## Features
+
+- Parse CI logs from files, stdin, or GitHub Actions/PR artifacts
+- Classify failures: compile, unit test, dependency/security, infra/config, timeout, unknown — with confidence scores
+- One-line verdict with the failing file/test/step
+- Next repro command per failure class (`npm test -- path`, `pytest -k`, `pytest path::test`, `go test ./...`, …)
+- Local-first: no account, no paid service, works offline
+- JSON output for automation plus a small local web UI
+- Fixture-driven regression tests for common CI failure shapes
+- Core logic isolated from UI so it can become a VS Code plugin
 
 ## Install
 
@@ -13,7 +36,7 @@ npm install
 npm run build
 ```
 
-## Usage
+## Run
 
 ### CLI
 
@@ -52,7 +75,7 @@ const verdict = explain({ content: logText, source: 'ci.log' });
 // { class, confidence, summary, failingFile?, failingTest?, failingStep?, repro?: { command, rationale? } }
 ```
 
-## Test
+## Tests
 
 ```sh
 npm test          # vitest: unit, snapshot, CLI and e2e tests
@@ -70,7 +93,7 @@ npm workspaces monorepo:
 
 All logic lives in `@whyred/core`; CLI and web are adapters, so the core can be reused anywhere.
 
-## VS Code plugin
+## Becoming a VS Code plugin
 
 Because all logic is in `@whyred/core` (a dependency-free library), a VS Code extension can import it directly:
 
