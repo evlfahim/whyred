@@ -1,9 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-
-function App() {
-  return <h1>WhyRed</h1>;
-}
+import App from './App';
+import './styles.css';
 
 const el = document.getElementById('root');
-if (el) createRoot(el).render(<App />);
+if (el) createRoot(el).render(<React.StrictMode><App /></React.StrictMode>);

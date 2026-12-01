@@ -35,7 +35,7 @@ Keep all logic in packages/core as a dependency-free library; CLI and web are th
 - [x] 6. Add fixture corpus under packages/core/fixtures and snapshot tests for each failure class
 - [x] 7. Build CLI: whyred explain <logfile|-> --json and --format text; verify it prints verdict + repro on fixtures
 - [x] 8. Add GitHub Actions/PR log adapter that reads CI output and writes a summary artifact
-- [ ] 9. Build local web UI: paste/upload log, show verdict, confidence, failing location, repro command, and raw excerpt
+- [x] 9. Build local web UI: paste/upload log, show verdict, confidence, failing location, repro command, and raw excerpt
 - [ ] 10. Add end-to-end check: run CLI on fixture, assert JSON schema and repro command
 - [ ] 11. Package core/cli with npm workspaces and bin entries; verify npx-style local run
 - [ ] 12. Write README with install/run/test commands, architecture, and how to turn it into a VS Code plugin
