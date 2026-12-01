@@ -84,6 +84,58 @@ exports[`fixture corpus snapshots > dependency.log: parse/classify/explain snaps
 }
 `;
 
+exports[`fixture corpus snapshots > github-actions.log: parse/classify/explain snapshot 1`] = `
+{
+  "errorLines": [
+    "npm ERR! code E404",
+    "npm ERR! 404 Not Found - GET https://registry.npmjs.org/left-pad - Not found",
+    "##[error]Process completed with exit code 1.",
+    "Test Suites: 1 failed, 1 passed, 2 total",
+    "AssertionError: expected 'red' to equal 'green'",
+    "##[error]Process completed with exit code 1.",
+  ],
+  "file": undefined,
+  "lines": [
+    "##[group]Run npm ci",
+    "npm warn deprecated inflight@1.0.6",
+    "npm ERR! code E404",
+    "npm ERR! 404 Not Found - GET https://registry.npmjs.org/left-pad - Not found",
+    "##[error]Process completed with exit code 1.",
+    "##[endgroup]",
+    "##[group]Run npm test",
+    "Test Suites: 1 failed, 1 passed, 2 total",
+    "✕ should render the verdict (42ms)",
+    "AssertionError: expected 'red' to equal 'green'",
+    "##[error]Process completed with exit code 1.",
+    "##[endgroup]",
+  ],
+  "step": "Run npm ci",
+  "testName": "should render the verdict",
+}
+`;
+
+exports[`fixture corpus snapshots > github-actions.log: parse/classify/explain snapshot 2`] = `
+{
+  "class": "infra",
+  "confidence": 0.8,
+}
+`;
+
+exports[`fixture corpus snapshots > github-actions.log: parse/classify/explain snapshot 3`] = `
+{
+  "class": "infra",
+  "confidence": 0.8,
+  "failingFile": undefined,
+  "failingStep": "Run npm ci",
+  "failingTest": "should render the verdict",
+  "repro": {
+    "command": "npm test",
+    "rationale": "Infrastructure error; re-run the build/test step",
+  },
+  "summary": "Infrastructure error in "Run npm ci": npm ERR! code E404",
+}
+`;
+
 exports[`fixture corpus snapshots > go-compile.log: parse/classify/explain snapshot 1`] = `
 {
   "errorLines": [

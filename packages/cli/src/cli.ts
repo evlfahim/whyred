@@ -1,6 +1,6 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { Command } from 'commander';
-import { explain } from '@whyred/core';
+import { explain, buildSummaryArtifact } from '@whyred/core';
 import type { Verdict } from '@whyred/core';
 
 const program = new Command();
@@ -69,6 +69,41 @@ function formatText(v: Verdict): string {
   }
   return lines.join('\n');
 }
+
+program
+  .command('summary')
+  .description('Build a GitHub Actions/PR summary artifact from CI output')
+  .argument('<logfile>', 'Path to a CI log file, or "-" to read from stdin')
+  .option('--out <file>', 'Write the markdown summary to this file')
+  .option('--json-out <file>', 'Write the JSON artifact to this file')
+  .option('--json', 'Print the JSON artifact to stdout')
+  .action(async (logfile: string, opts: { out?: string; jsonOut?: string; json?: boolean }) => {
+    let content: string;
+    let source: string;
+    try {
+      if (logfile === '-') {
+        content = await readStdin();
+        source = 'stdin';
+      } else {
+        content = await readFile(logfile, 'utf8');
+        source = logfile;
+      }
+    } catch (err) {
+      console.error(`whyred: cannot read log "${logfile}": ${(err as Error).message}`);
+      process.exit(1);
+    }
+
+    const artifact = buildSummaryArtifact({ content, source, format: 'github-actions' });
+
+    if (opts.out) await writeFile(opts.out, artifact.markdown, 'utf8');
+    if (opts.jsonOut) await writeFile(opts.jsonOut, JSON.stringify(artifact.json, null, 2), 'utf8');
+
+    if (opts.json) {
+      console.log(JSON.stringify(artifact.json, null, 2));
+    } else if (!opts.out && !opts.jsonOut) {
+      console.log(artifact.markdown);
+    }
+  });
 
 program.parseAsync(process.argv).catch((err) => {
   console.error(`whyred: ${err.message ?? err}`);
