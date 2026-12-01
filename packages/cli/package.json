@@ -6,7 +6,9 @@
     "whyred": "./bin/whyred.js"
   },
   "dependencies": {
-    "@whyred/core": "*"
+    "@whyred/core": "*",
+    "commander": "^15.1.0",
+    "tsx": "^4.23.15"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
